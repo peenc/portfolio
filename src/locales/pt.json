@@ -23,6 +23,11 @@
     "intro1": "Olá, sou o Pedro.",
     "intro2": "Sou um Engenheiro de Software focado em criar produtos digitais que unem performance, arquitetura escalável e design impecável.",
     "philosophy": "Acredito que um bom código não deve apenas funcionar, mas deve ser construído sobre fundações sólidas. Meu foco diário é construir sistemas resilientes que tragam impacto real, escrevendo código que eu me orgulharia de ler amanhã.",
+    "current_focus_title": "Especialização Contínua",
+    "focus_security_title": "Application Security (AppSec)",
+    "focus_security_desc": "Aprofundamento em segurança defensiva de APIs, criptografia aplicada, hardening de middlewares e governança LGPD.",
+    "focus_ai_title": "AI Engineering & LLM Routing",
+    "focus_ai_desc": "Evolução de agentes autônomos e arquiteturas com roteamento inteligente de modelos (fallbacks e AI FinOps) para equilibrar precisão, latência e custo de inferência.",
     "skills": "Habilidades Técnicas",
     "specializations": "Especializações & Foco Acadêmico",
     "experience": "Experiência",
@@ -40,12 +45,12 @@
     "behealth": {
       "role": "Software Engineer",
       "date": "Out 2025 – Atual",
-      "desc": "Arquitetura e desenvolvimento do BeHealth Intelligence Platform (BIP), SaaS orientado a dados para centralização de métricas críticas de negócio e jornada do paciente.",
+      "desc": "Arquitetura ponta a ponta de plataforma SaaS de dados e gestão em produção, unindo modelagem de dados, pipelines ETL e integrações para embasar decisões da diretoria.",
       "items": [
-        "Definição de arquitetura modular e escalável com separação de domínios",
-        "Implementação de padrões de confiabilidade (idempotência, tratamento de falhas)",
-        "Integração via APIs e Webhooks entre CRM e sistemas externos",
-        "Camada de segurança com JWT, RBAC e MFA (2FA)"
+        "Modelagem relacional, pipelines ETL (extração, limpeza e tratamento) e consumo em cockpits executivos (LTV, Churn, Retenção e Conversão)",
+        "Criação e gestão de middlewares, APIs e webhooks em Node.js/TypeScript e Cloudflare Workers com idempotência e controle transacional",
+        "Otimização da jornada de leads com automações internas, autoagendamento e reestruturação de fluxos — aumentando a conversão em +7%",
+        "Segurança e compliance LGPD: criptografia de dados sensíveis, 2FA/MFA (TOTP), Device Trust, RBAC granular e trilhas de auditoria"
       ]
     },
     "indefinidos": {
@@ -62,7 +67,7 @@
   "resume": {
     "title": "Currículo",
     "download": "Baixar PDF",
-    "bio1": "Engenheiro de Software Full Stack especializado no ecossistema Java (Spring Boot) e React (TypeScript). Meu foco é projetar arquiteturas escaláveis, seguras e APIs robustas que resolvam problemas reais de negócio. Possuo forte atuação na modelagem de dados e na criação de plataformas SaaS ponta a ponta, sempre priorizando boas práticas de engenharia como TDD, Clean Architecture e CI/CD para entregar código altamente resiliente."
+    "bio1": "Engenheiro de Software Full Stack com sólido background em back-end (Java/Spring Boot, Node.js/TypeScript), criação de middlewares, APIs RESTful e modelagem de dados. Meu foco é unir arquitetura escalável à entrega de valor real de negócio — estruturando pipelines ETL, automações e plataformas SaaS que embasam decisões estratégicas em nível C-Level."
   },
   "project_details": {
     "back": "Voltar aos Projetos",

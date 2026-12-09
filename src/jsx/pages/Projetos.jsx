@@ -6,9 +6,11 @@ import { useRevealOnScroll } from "../hooks/useRevealOnScroll.js";
 import PageTransition from "../PageTransition.jsx";
 import Footer from "../Footer.jsx";
 
-function ProjectCard({ proj, idx, t }) {
+function ProjectCard({ proj, idx, t, lang }) {
     const { ref, isVisible } = useRevealOnScroll(0.2);
     const isRight = idx % 2 !== 0;
+    const description = proj[lang]?.description || proj.description || "";
+    const topTechs = (proj.tecnologias || []).slice(0, 4);
 
     return (
         <div 
@@ -17,30 +19,42 @@ function ProjectCard({ proj, idx, t }) {
         >
             <Link 
                 to={`/projetos/${proj.id}`} 
-                className="group relative block w-full md:w-[60%] lg:w-[50%] cursor-pointer"
+                className="group relative block w-full md:w-[64%] lg:w-[54%] cursor-pointer"
             >
-                
-                {/* Typographic Card instead of Image */}
-                <div className="w-full aspect-[4/3] md:aspect-video overflow-hidden bg-[#f9f9f9] dark:bg-[#111111] flex items-center justify-center p-8 transition-transform duration-[1.5s] ease-out group-hover:scale-[1.02] border border-gray-200 dark:border-white/10">
-                    <h3 className="font-inter font-light text-2xl md:text-4xl tracking-superwide uppercase text-main text-center leading-relaxed">
+                {/* Architectural Card */}
+                <div className="w-full aspect-[4/3] md:aspect-video overflow-hidden bg-[#f9f9f9] dark:bg-[#111111] flex flex-col justify-between p-6 md:p-10 transition-all duration-700 ease-out group-hover:scale-[1.015] border border-gray-200 dark:border-white/10 group-hover:border-main/40">
+                    <div className="flex items-center justify-between w-full">
+                        <span className="font-mono text-xs tracking-widest text-brand">
+                            {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span className="font-mono text-[11px] tracking-widest uppercase text-brand/80">
+                            {proj.backend || proj.frontend || "Full Stack"}
+                        </span>
+                    </div>
+
+                    <h3 className="font-inter font-light text-2xl md:text-4xl tracking-tight text-main leading-snug group-hover:translate-x-1 transition-transform duration-500">
                         {proj.title}
                     </h3>
+
+                    <div className="flex flex-wrap gap-2">
+                        {topTechs.map((tech) => (
+                            <span
+                                key={tech}
+                                className="font-mono text-[11px] text-brand border border-main/15 px-2.5 py-1 rounded-sm"
+                            >
+                                {tech}
+                            </span>
+                        ))}
+                    </div>
                 </div>
                 
-                {/* Numbers floating */}
-                <div className={`absolute top-1/2 -translate-y-1/2 ${isRight ? '-left-12' : '-right-12'} hidden md:block opacity-0 group-hover:opacity-100 transition-opacity duration-700`}>
-                    <span className="font-inter text-sm tracking-widest text-brand">
-                        {String(idx + 1).padStart(2, '0')}
-                    </span>
-                </div>
-                
-                {/* Subtitle below image */}
-                <div className={`mt-6 flex flex-col ${isRight ? 'items-end text-right' : 'items-start text-left'}`}>
-                    <h2 className="font-inter font-light text-xl tracking-widest uppercase text-main">
-                        {proj.title}
-                    </h2>
-                    <span className="font-inter text-xs tracking-widest text-brand uppercase mt-2 opacity-60">
-                        {t('home.view_project')}
+                {/* Description & CTA below card (no duplicate title) */}
+                <div className={`mt-5 flex flex-col gap-2 ${isRight ? 'items-end text-right' : 'items-start text-left'}`}>
+                    <p className="font-inter font-light text-sm md:text-base text-brand leading-relaxed max-w-xl line-clamp-2">
+                        {description}
+                    </p>
+                    <span className="font-mono text-xs tracking-widest text-main uppercase mt-1 opacity-70 group-hover:opacity-100 transition-opacity">
+                        {t('home.view_project')} →
                     </span>
                 </div>
             </Link>
@@ -49,7 +63,7 @@ function ProjectCard({ proj, idx, t }) {
 }
 
 export default function Projetos() {
-    const { t } = useThemeLang();
+    const { t, lang } = useThemeLang();
 
     return (
         <PageTransition>
@@ -60,9 +74,9 @@ export default function Projetos() {
                 </h1>
 
                 {/* GALLERY SECTION (STAGGERED) */}
-                <section className="w-full flex flex-col gap-32 px-8 md:px-24">
+                <section className="w-full flex flex-col gap-28 md:gap-32 px-4 md:px-24">
                     {projects.map((proj, idx) => (
-                        <ProjectCard key={proj.id} proj={proj} idx={idx} t={t} />
+                        <ProjectCard key={proj.id} proj={proj} idx={idx} t={t} lang={lang} />
                     ))}
                 </section>
             </div>

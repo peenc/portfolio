@@ -42,31 +42,41 @@ export const projects = [
         img: "/images/inf-ht.png",
         githubUrl: "",
         online: "",
-        backend: "Java / Spring Boot",
-        frontend: "React",
+        backend: "Node.js + TypeScript (Express)",
+        frontend: "React 19 + TypeScript + Tailwind CSS",
         banco: "PostgreSQL",
-        tecnologias: ["Engenharia de Dados", "API Própria", "MFA / Segurança", "DataViz", "Arq. de Sistemas", "React", "Spring Boot"],
+        tecnologias: [
+            "Node.js", "TypeScript", "Express", "React 19", "PostgreSQL",
+            "ETL & Modelagem de Dados", "Middlewares & Webhooks", "Cloudflare Workers",
+            "MFA & LGPD", "RBAC & Auditoria", "Observabilidade SSE"
+        ],
         pt: {
-            description: "Plataforma web de análise de dados em produção para um player de saúde. Uma central de inteligência desenvolvida do zero para unificar indicadores de marketing, vendas e sucesso (NPS) que antes estavam fragmentados.",
+            description: "Plataforma SaaS validada em produção para uma healthtech, estruturada do zero para transformar dados operacionais dispersos em inteligência de decisão C-Level. Da modelagem relacional e pipelines ETL ao consumo em cockpits executivos de receita, retenção e jornada do paciente.",
             status: [
-                "Engenharia de dados e criação de API própria para ingestão de métricas",
-                "Painéis executivos customizados para Diretorias (Executiva, Marketing, CS)",
-                "Segurança de nível enterprise com Autenticação Multifator (MFA)",
-                "Console de desenvolvedor integrado para monitoramento em tempo real",
-                "Otimização estratégica: centralização que acelerou decisões de dias para segundos"
+                "Modelagem relacional e engenharia de dados (ETL): extração, limpeza, normalização e ingestão de múltiplas fontes com prevenção de race conditions e idempotência",
+                "Gestão e criação de middlewares e webhooks seguros em Node.js/TypeScript e Cloudflare Workers para integração contínua entre CRM, sistemas clínicos e externos",
+                "Cockpits executivos orientados a resultado calculando métricas vitais para a diretoria: LTV, Churn, Retenção, Conversão, funil AARRR e ciclo de receita",
+                "Otimização da jornada de leads com automações internas, autoagendamento e reestruturação de fluxos — reduzindo etapas e elevando a conversão em +7%",
+                "Segurança e compliance LGPD: criptografia de dados sensíveis, autenticação 2FA/MFA (TOTP), Device Trust, controle de acesso granular (RBAC), RLS e trilhas de auditoria",
+                "Dev Console com observabilidade em tempo real (SSE), redação automática de PII, monitoramento FinOps e suíte de testes automatizados"
             ],
-            futuro: []
+            futuro: [
+                "Migração de infraestrutura dedicada para Railway e banco PostgreSQL gerenciado na DigitalOcean para maior autonomia e escala"
+            ]
         },
         en: {
-            description: "Production data analytics web platform for a healthcare player. An intelligence center developed from scratch to unify previously fragmented marketing, sales, and success (NPS) metrics.",
+            description: "Production-validated SaaS platform for a healthtech, built from scratch to turn fragmented operational data into C-Level decision intelligence—spanning relational data modeling, ETL pipelines, and executive cockpits for revenue, retention, and patient journey.",
             status: [
-                "Data engineering and custom API creation for metric ingestion",
-                "Customized executive panels for Directorates (Executive, Marketing, CS)",
-                "Enterprise-level security with Multi-Factor Authentication (MFA)",
-                "Integrated developer console for real-time monitoring",
-                "Strategic optimization: centralization that accelerated decisions from days to seconds"
+                "Relational data modeling & ETL engineering: extraction, cleansing, normalization, and multi-source ingestion with idempotency and race-condition prevention",
+                "Creation and management of middlewares and secure webhooks in Node.js/TypeScript and Cloudflare Workers integrating CRM, clinical, and external systems",
+                "Result-driven executive cockpits calculating core leadership metrics: LTV, Churn, Retention, Conversion, AARRR funnel, and revenue cycle",
+                "Lead journey optimization through internal automations, self-scheduling, and flow restructuring—shortening stages and increasing conversion by +7%",
+                "Security & privacy compliance: encryption of sensitive data, 2FA/MFA (TOTP), Device Trust, granular RBAC, database RLS, and audit trails",
+                "Internal Dev Console with real-time observability (SSE), automatic PII redaction, FinOps monitoring, and automated test suites"
             ],
-            futuro: []
+            futuro: [
+                "Dedicated infrastructure migration to Railway and managed PostgreSQL on DigitalOcean for greater autonomy and scale"
+            ]
         }
     },
     {

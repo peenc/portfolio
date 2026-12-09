@@ -76,10 +76,10 @@ export default function ProjetoDetalhes() {
                     </button>
 
                 <div className="flex flex-col gap-6">
-                    <h1 className="font-inter font-light text-3xl md:text-5xl tracking-superwide text-main uppercase">
+                    <h1 className="font-inter font-light text-3xl md:text-5xl tracking-tight text-main">
                         {projeto.title}
                     </h1>
-                    <p className="font-inter text-sm md:text-base text-brand leading-relaxed max-w-2xl">
+                    <p className="font-inter font-light text-base md:text-lg text-brand leading-relaxed max-w-2xl">
                         {projeto[lang]?.description || projeto.description}
                     </p>
                 </div>
@@ -90,52 +90,55 @@ export default function ProjetoDetalhes() {
                 <div className="flex flex-col gap-12 font-inter">
                     
                     {/* Status */}
-                    {projeto[lang]?.status && (
+                    {projeto[lang]?.status && projeto[lang].status.length > 0 && (
                         <div className="flex flex-col gap-4">
-                            <h3 className="font-light text-xl tracking-superwide text-main uppercase">
-                                Status
+                            <h3 className="font-mono text-xs tracking-widest text-main uppercase opacity-70">
+                                {lang === 'pt' ? 'Arquitetura & Entregas' : 'Architecture & Deliverables'}
                             </h3>
-                            <ul className="flex flex-col gap-2 text-xs tracking-widest text-brand uppercase">
+                            <ul className="flex flex-col gap-3 text-sm md:text-base font-light text-brand leading-relaxed">
                                 {projeto[lang].status.map((item, idx) => (
-                                    <li key={idx}>• {item}</li>
+                                    <li key={idx} className="flex items-start gap-3">
+                                        <span className="font-mono text-xs text-main/50 mt-1.5">•</span>
+                                        <span>{item}</span>
+                                    </li>
                                 ))}
                             </ul>
                         </div>
                     )}
 
                     {/* Próximos Passos */}
-                    {projeto[lang]?.futuro && (
+                    {projeto[lang]?.futuro && projeto[lang].futuro.length > 0 && (
                         <div className="flex flex-col gap-4">
-                            <h3 className="font-light text-xl tracking-superwide text-main uppercase">
+                            <h3 className="font-mono text-xs tracking-widest text-main uppercase opacity-70">
                                 {lang === 'pt' ? 'Próximos Passos' : 'Next Steps'}
                             </h3>
-                            <ul className="flex flex-col gap-2 text-xs tracking-widest text-brand uppercase">
+                            <ul className="flex flex-col gap-3 text-sm md:text-base font-light text-brand leading-relaxed">
                                 {projeto[lang].futuro.map((item, idx) => (
-                                    <li key={idx}>• {item}</li>
+                                    <li key={idx} className="flex items-start gap-3">
+                                        <span className="font-mono text-xs text-main/50 mt-1.5">•</span>
+                                        <span>{item}</span>
+                                    </li>
                                 ))}
                             </ul>
                         </div>
                     )}
                     
                     <div className="flex flex-col gap-4">
-                        <h3 className="font-light text-xl tracking-superwide text-main uppercase">
+                        <h3 className="font-mono text-xs tracking-widest text-main uppercase opacity-70">
                             {t('project_details.technologies')}
                         </h3>
-                        <div className="flex flex-wrap gap-4 text-xs tracking-widest text-brand uppercase">
+                        <div className="flex flex-wrap gap-2.5 font-mono text-xs text-brand">
                             {projeto.tecnologias ? (
                                 projeto.tecnologias.map((tech, idx) => (
-                                    <React.Fragment key={idx}>
-                                        <span>{tech}</span>
-                                        {idx < projeto.tecnologias.length - 1 && <span>•</span>}
-                                    </React.Fragment>
+                                    <span key={idx} className="border border-main/15 px-3 py-1.5 rounded-sm">
+                                        {tech}
+                                    </span>
                                 ))
                             ) : (
                                 <>
-                                    <span>{projeto.frontend}</span>
-                                    <span>•</span>
-                                    <span>{projeto.backend}</span>
-                                    <span>•</span>
-                                    <span>{projeto.banco}</span>
+                                    <span className="border border-main/15 px-3 py-1.5 rounded-sm">{projeto.frontend}</span>
+                                    <span className="border border-main/15 px-3 py-1.5 rounded-sm">{projeto.backend}</span>
+                                    <span className="border border-main/15 px-3 py-1.5 rounded-sm">{projeto.banco}</span>
                                 </>
                             )}
                         </div>

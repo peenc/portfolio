@@ -5,10 +5,12 @@ import en from '../locales/en.json';
 const ThemeLangContext = createContext();
 
 export function ThemeLangProvider({ children }) {
-    // Theme logic
+    // Theme logic (dark as default to match index.html initial script)
     const [darkMode, setDarkMode] = useState(() => {
         const savedTheme = localStorage.getItem('theme');
-        return savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (savedTheme === 'light') return false;
+        if (savedTheme === 'dark') return true;
+        return true;
     });
 
     useEffect(() => {

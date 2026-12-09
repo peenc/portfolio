@@ -23,6 +23,11 @@
     "intro1": "Hello, I'm Pedro.",
     "intro2": "I'm a Software Engineer focused on crafting digital products that unite performance, scalable architecture, and flawless design.",
     "philosophy": "I believe that good code shouldn't just work, it must be built upon solid foundations. My daily focus is on engineering resilient systems that drive real impact, writing code I'd be proud to read tomorrow.",
+    "current_focus_title": "Continuous Specialization",
+    "focus_security_title": "Application Security (AppSec)",
+    "focus_security_desc": "Deepening expertise in defensive API security, applied cryptography, middleware hardening, and privacy governance.",
+    "focus_ai_title": "AI Engineering & LLM Routing",
+    "focus_ai_desc": "Advancing autonomous agent architectures with intelligent model routing (fallbacks and AI FinOps) to balance accuracy, latency, and inference cost.",
     "skills": "Technical Skills",
     "specializations": "Specializations & Academic Focus",
     "experience": "Experience",
@@ -40,12 +45,12 @@
     "behealth": {
       "role": "Software Engineer",
       "date": "Oct 2025 – Present",
-      "desc": "Architecture and development of the BeHealth Intelligence Platform (BIP), a data-driven SaaS for centralizing critical business and patient journey metrics.",
+      "desc": "End-to-end architecture of a production data & management SaaS platform, combining relational data modeling, ETL pipelines, and integrations to support C-Level decisions.",
       "items": [
-        "Definition of modular and scalable architecture with domain separation",
-        "Implementation of reliability patterns (idempotency, failure handling)",
-        "Construction of integration pipelines between CRM and external systems",
-        "Implementation of security layer with JWT, RBAC, and MFA (2FA)"
+        "Relational modeling, ETL pipelines (extraction, cleansing, transformation), and executive cockpits tracking LTV, Churn, Retention, and Conversion",
+        "Creation and management of middlewares, APIs, and webhooks in Node.js/TypeScript and Cloudflare Workers with idempotency and failure handling",
+        "Lead journey optimization through internal automations, self-scheduling, and flow restructuring—shortening stages and lifting conversion by +7%",
+        "Security & privacy compliance: sensitive data encryption, 2FA/MFA (TOTP), Device Trust, granular RBAC, and audit trails"
       ]
     },
     "indefinidos": {
@@ -62,7 +67,7 @@
   "resume": {
     "title": "Resume",
     "download": "Download PDF",
-    "bio1": "Full Stack Software Engineer specialized in the Java (Spring Boot) and React (TypeScript) ecosystems. My focus is designing scalable, secure architectures and robust APIs that solve real business problems. I have a strong background in data modeling and creating end-to-end SaaS platforms, always prioritizing engineering best practices such as TDD, Clean Architecture, and CI/CD to deliver highly resilient code."
+    "bio1": "Full Stack Software Engineer with a solid background in back-end engineering (Java/Spring Boot, Node.js/TypeScript), middleware architecture, RESTful APIs, and data modeling. My focus is uniting scalable systems with real business impact—building ETL pipelines, automations, and SaaS platforms that drive C-Level decision-making."
   },
   "project_details": {
     "back": "Back to Projects",

@@ -75,7 +75,7 @@ export default function CTAFlutuante() {
                 >
                     <div className="flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                        <span className="font-inter text-[10px] tracking-widest text-main uppercase">
+                        <span className="font-mono text-[11px] tracking-widest text-main uppercase">
                             {t('cta.available')}
                         </span>
                     </div>
@@ -95,7 +95,7 @@ export default function CTAFlutuante() {
                         {t('cta.button')}
                     </button>
 
-                    <p className="font-inter text-[10px] text-brand tracking-widest uppercase text-center opacity-70">
+                    <p className="font-mono text-[11px] text-brand tracking-widest uppercase text-center opacity-80">
                         {t('cta.footer')}
                     </p>
 

@@ -21,12 +21,22 @@ export default function Home() {
 
     const isDesktop = windowWidth >= 768;
 
-    const handleMouseMove = (e) => {
-        if (!isDragging || !isDesktop) return;
-        const newPos = (e.clientX / window.innerWidth) * 100;
+    const updateSplitFromClientX = (clientX) => {
+        if (!isDesktop) return;
+        const newPos = (clientX / window.innerWidth) * 100;
         if (newPos > 5 && newPos < 96) {
             setSplitPos(newPos);
         }
+    };
+
+    const handleMouseMove = (e) => {
+        if (!isDragging) return;
+        updateSplitFromClientX(e.clientX);
+    };
+
+    const handleTouchMove = (e) => {
+        if (!isDragging || !e.touches[0]) return;
+        updateSplitFromClientX(e.touches[0].clientX);
     };
 
     const handleMouseUp = () => {
@@ -43,6 +53,8 @@ export default function Home() {
                     onMouseMove={handleMouseMove}
                     onMouseUp={handleMouseUp}
                     onMouseLeave={handleMouseUp}
+                    onTouchMove={handleTouchMove}
+                    onTouchEnd={handleMouseUp}
                 >
                     {/* BASE LAYER: LEFT SIDE (Grid + Text) */}
                     {/* On Desktop, this spans the full screen. On Mobile, it's just the top half. */}
@@ -73,11 +85,11 @@ export default function Home() {
                         </div>
 
                         {/* EASTER EGG (Hidden on the right edge, revealed by dragging) */}
-                        <div className="absolute right-8 md:right-[15vw] top-1/2 -translate-y-1/2 flex items-center gap-2 opacity-40 dark:opacity-50 pointer-events-none select-none z-0">
-                            <div className="flex flex-col items-end font-inter uppercase tracking-[0.2em] text-[8px] text-brand">
+                        <div className="absolute right-8 md:right-[15vw] top-1/2 -translate-y-1/2 flex items-center gap-2 opacity-50 dark:opacity-60 pointer-events-none select-none z-0">
+                            <div className="flex flex-col items-end font-mono uppercase tracking-[0.2em] text-[11px] text-brand">
                                 <span>Curiosity</span>
                                 <span>Rewarded</span>
-                                <span className="mt-2 font-mono text-[8px] opacity-50">{"404: SECRETS_NOT_FOUND"}</span>
+                                <span className="mt-2 text-[11px] opacity-60">{"404: SECRETS_NOT_FOUND"}</span>
                             </div>
                             <div className="h-16 w-[1px] bg-brand opacity-50"></div>
                             <h3 className="font-inter font-light text-3xl md:text-[2vw] text-brand [writing-mode:vertical-rl] rotate-180 tracking-widest uppercase leading-none">
@@ -133,8 +145,8 @@ export default function Home() {
                                 </motion.div>
                             </nav>
 
-                            <div className="absolute bottom-8 md:bottom-12 right-8 md:right-12 opacity-40 z-20">
-                                <span className="font-inter font-light text-[10px] tracking-superwide text-main uppercase">
+                            <div className="absolute bottom-8 md:bottom-12 right-8 md:right-12 opacity-50 z-20">
+                                <span className="font-mono font-light text-[11px] tracking-widest text-main uppercase">
                                     © {new Date().getFullYear()} Pedro Nunes Cardoso
                                 </span>
                             </div>
@@ -151,10 +163,10 @@ export default function Home() {
                                     DIGITAL CRAFTSMAN
                                 </h3>
                                 <div className="h-16 w-[1px] bg-brand opacity-50"></div>
-                                <div className="flex flex-col items-start font-inter uppercase tracking-[0.2em] text-[8px] text-brand">
+                                <div className="flex flex-col items-start font-mono uppercase tracking-[0.2em] text-[11px] text-brand">
                                     <span>Based in</span>
                                     <span>Rio de Janeiro</span>
-                                    <span className="mt-2 font-mono text-[8px] opacity-50">BR // {new Date().getFullYear()}</span>
+                                    <span className="mt-2 text-[11px] opacity-60">BR // {new Date().getFullYear()}</span>
                                 </div>
                             </div>
                         </div>
@@ -163,9 +175,20 @@ export default function Home() {
                     {/* DRAGGABLE HANDLE (Desktop Only) */}
                     {isDesktop && (
                         <div 
-                            className="absolute top-0 bottom-0 w-8 -ml-4 z-20 cursor-col-resize flex items-center justify-center group"
+                            role="separator"
+                            aria-orientation="vertical"
+                            aria-valuenow={Math.round(splitPos)}
+                            aria-valuemin={5}
+                            aria-valuemax={95}
+                            tabIndex={0}
+                            onKeyDown={(e) => {
+                                if (e.key === "ArrowLeft") setSplitPos((p) => Math.max(6, p - 4));
+                                if (e.key === "ArrowRight") setSplitPos((p) => Math.min(95, p + 4));
+                            }}
+                            className="absolute top-0 bottom-0 w-8 -ml-4 z-20 cursor-col-resize flex items-center justify-center group focus:outline-none"
                             style={{ left: `${splitPos}%` }}
                             onMouseDown={() => setIsDragging(true)}
+                            onTouchStart={() => setIsDragging(true)}
                         >
                             {/* Visible Line */}
                             <div className={`w-[1px] h-full bg-main transition-all ${isDragging ? 'opacity-50 w-[2px]' : 'opacity-20 group-hover:opacity-50'}`} />
@@ -181,7 +204,7 @@ export default function Home() {
                             </div>
                             
                             {/* Subtle hint text that fades out when hovered/dragged */}
-                            <span className={`absolute top-1/2 -translate-y-24 font-inter font-light text-[8px] tracking-[0.3em] uppercase text-main/40 whitespace-nowrap -rotate-90 transition-opacity duration-500 ${isDragging || splitPos !== 50 ? 'opacity-0' : 'opacity-100 group-hover:opacity-0'}`}>
+                            <span className={`absolute top-1/2 -translate-y-24 font-mono font-light text-[11px] tracking-[0.25em] uppercase text-main/50 whitespace-nowrap -rotate-90 transition-opacity duration-500 ${isDragging || splitPos !== 50 ? 'opacity-0' : 'opacity-100 group-hover:opacity-0'}`}>
                                 Drag to explore
                             </span>
                         </div>

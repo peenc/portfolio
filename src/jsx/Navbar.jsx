@@ -70,7 +70,7 @@ export default function Navbar() {
 
                 <div className="flex flex-col gap-10 font-inter font-light text-sm tracking-superwide text-main uppercase text-center">
                     <Link to="/" onClick={() => setMenuOpen(false)} className="hover:opacity-50 transition-opacity">{spacedText(t('nav.home'))}</Link>
-                    <Link to="/#projetos" onClick={() => setMenuOpen(false)} className="hover:opacity-50 transition-opacity">{spacedText(t('nav.projects'))}</Link>
+                    <Link to="/projetos" onClick={() => setMenuOpen(false)} className="hover:opacity-50 transition-opacity">{spacedText(t('nav.projects'))}</Link>
                     <Link to="/curriculo" onClick={() => setMenuOpen(false)} className="hover:opacity-50 transition-opacity">{spacedText(t('nav.resume'))}</Link>
                     
                     <div className="flex gap-8 justify-center mt-6">

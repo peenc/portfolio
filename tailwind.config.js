@@ -15,6 +15,7 @@ export default {
             },
             fontFamily: {
                 inter: ['Inter', 'sans-serif'],
+                mono: ['"JetBrains Mono"', 'monospace'],
             },
             letterSpacing: {
                 widest: '.25em',

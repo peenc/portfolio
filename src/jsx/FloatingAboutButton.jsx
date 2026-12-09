@@ -31,10 +31,12 @@ export default function FloatingAboutButton() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, [location.pathname]);
 
+    if (location.pathname === "/") return null;
+
     return (
         <button
             onClick={toggleAbout}
-            className={`fixed right-0 top-1/2 -translate-y-1/2 translate-x-[40%] md:translate-x-[45%] -rotate-90 origin-center z-[90] font-inter font-light text-xs md:text-sm tracking-superwide uppercase text-main hover:opacity-50 transition-all duration-500 bg-bgcolor px-6 py-2 border border-main border-opacity-20 backdrop-blur-sm bg-opacity-80 ${isVisible ? 'opacity-100 visible' : 'opacity-0 invisible'}`}
+            className={`hidden md:block fixed right-0 top-1/2 -translate-y-1/2 translate-x-[45%] -rotate-90 origin-center z-[90] font-inter font-light text-xs md:text-sm tracking-superwide uppercase text-main hover:opacity-50 transition-all duration-500 bg-bgcolor px-6 py-2 border border-main border-opacity-20 backdrop-blur-sm bg-opacity-80 ${isVisible ? 'opacity-100 visible' : 'opacity-0 invisible'}`}
             style={{
                 transformOrigin: "center center"
             }}
