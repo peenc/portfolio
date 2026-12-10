@@ -73,7 +73,36 @@
     "back": "Voltar aos Projetos",
     "technologies": "Tecnologias Utilizadas",
     "view_live": "Ver ao vivo",
-    "view_code": "Ver código fonte"
+    "view_code": "Ver código fonte",
+    "architecture_title": "Fluxo de Arquitetura",
+    "architecture_hint": "Clique em uma camada para inspecionar",
+    "decisions_title": "Decisões de Arquitetura (ADRs)",
+    "decision_context": "Contexto",
+    "decision_choice": "Decisão",
+    "decision_tradeoff": "Trade-off / Resultado"
+  },
+  "cmd": {
+    "placeholder": "Digite um comando ou busque um projeto...",
+    "empty": "Nenhum comando encontrado.",
+    "nav_group": "Navegação",
+    "projects_group": "Projetos",
+    "actions_group": "Ações Rápidas",
+    "copy_email": "Copiar E-mail",
+    "email_copied": "E-mail copiado!",
+    "toggle_theme": "Alternar Tema (Claro / Escuro)",
+    "toggle_lang": "Mudar Idioma para Inglês (EN)",
+    "open_telemetry": "Abrir System Telemetry (Dev Console)",
+    "download_resume": "Baixar Currículo (PDF)"
+  },
+  "telemetry": {
+    "status": "SYS // ONLINE",
+    "title": "System Telemetry",
+    "subtitle": "Diagnóstico em tempo real do ambiente e execução",
+    "load_time": "Tempo de Carga",
+    "viewport": "Viewport",
+    "route": "Rota Atual",
+    "theme": "Tema Ativo",
+    "copy_email": "Copiar E-mail"
   },
   "cta": {
     "available": "Aberto a novas oportunidades",

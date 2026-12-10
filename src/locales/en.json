@@ -73,7 +73,36 @@
     "back": "Back to Projects",
     "technologies": "Technologies Used",
     "view_live": "View Live",
-    "view_code": "View Source Code"
+    "view_code": "View Source Code",
+    "architecture_title": "Architecture Flow",
+    "architecture_hint": "Click a layer to inspect",
+    "decisions_title": "Architecture Decisions (ADRs)",
+    "decision_context": "Context",
+    "decision_choice": "Decision",
+    "decision_tradeoff": "Trade-off / Outcome"
+  },
+  "cmd": {
+    "placeholder": "Type a command or search a project...",
+    "empty": "No commands found.",
+    "nav_group": "Navigation",
+    "projects_group": "Projects",
+    "actions_group": "Quick Actions",
+    "copy_email": "Copy Email",
+    "email_copied": "Email copied!",
+    "toggle_theme": "Toggle Theme (Light / Dark)",
+    "toggle_lang": "Switch Language to Portuguese (PT)",
+    "open_telemetry": "Open System Telemetry (Dev Console)",
+    "download_resume": "Download Resume (PDF)"
+  },
+  "telemetry": {
+    "status": "SYS // ONLINE",
+    "title": "System Telemetry",
+    "subtitle": "Real-time environment and runtime diagnostics",
+    "load_time": "Load Time",
+    "viewport": "Viewport",
+    "route": "Current Route",
+    "theme": "Active Theme",
+    "copy_email": "Copy Email"
   },
   "cta": {
     "available": "Open to new opportunities",

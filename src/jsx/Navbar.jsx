@@ -6,7 +6,7 @@ import { useThemeLang } from "../context/ThemeLangContext.jsx";
 
 export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
-    const { darkMode, toggleTheme, lang, toggleLang, t } = useThemeLang();
+    const { darkMode, toggleTheme, lang, toggleLang, toggleCommand, t } = useThemeLang();
 
     const spacedText = (text) => {
         if (!text) return "";
@@ -47,6 +47,15 @@ export default function Navbar() {
                             <FaGithub size={16} className="group-hover:scale-110 group-hover:-rotate-12 transition-transform duration-500 ease-out" /> 
                             <span>GITHUB</span>
                         </a>
+
+                        <button
+                            type="button"
+                            onClick={toggleCommand}
+                            title="Command Palette (Ctrl+K)"
+                            className="font-mono text-[11px] tracking-widest border border-main/20 px-2 py-1 hover:border-main/60 hover:-translate-y-[2px] transition-all duration-300"
+                        >
+                            ⌘K
+                        </button>
                     </div>
 
                     {/* Menu Hamburger */}

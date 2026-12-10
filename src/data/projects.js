@@ -11,6 +11,16 @@ export const projects = [
         tecnologias: ["React 18", "Auth Supabase", "Login Sem Senha", "Tailwind CSS", "PDF Generation"],
         pt: {
             description: "Desenvolvimento do nosso próprio 'Operating System'. Arquitetura Full-stack projetada para resolver a fragmentação de ferramentas no mercado criativo, centralizando a gestão em um painel único e eliminando a dependência de softwares de terceiros.",
+            impact: [
+                { value: "Segundos", label: "Geração de orçamentos (antes horas)" },
+                { value: "Passwordless", label: "Autenticação segura sem senha" },
+                { value: "100% Unificado", label: "CRM, financeiro e propostas" }
+            ],
+            architecture: [
+                { step: "01", title: "Interface & Kanban", detail: "React 18 + Tailwind CSS com gestão visual de leads, simulador de escopo em tempo real e geração de PDFs." },
+                { step: "02", title: "Auth & Edge", detail: "Supabase Auth passwordless e Edge Functions para regras de negócio e disparo de propostas." },
+                { step: "03", title: "PostgreSQL", detail: "Modelagem relacional centralizando clientes, escopos financeiros e histórico de negociações." }
+            ],
             status: [
                 "Autenticação passwordless segura (Login Sem Senha)",
                 "Kanban interativo para gestão centralizada de Leads",
@@ -24,6 +34,16 @@ export const projects = [
         },
         en: {
             description: "Development of our own 'Operating System'. A full-stack architecture designed to solve tool fragmentation in the creative market by centralizing management in a single dashboard.",
+            impact: [
+                { value: "Seconds", label: "Quote generation (down from hours)" },
+                { value: "Passwordless", label: "Secure magic-link auth" },
+                { value: "Unified OS", label: "CRM, finance & proposals" }
+            ],
+            architecture: [
+                { step: "01", title: "UI & Kanban", detail: "React 18 + Tailwind CSS with visual lead pipeline, real-time scope simulator, and one-click PDF export." },
+                { step: "02", title: "Auth & Edge", detail: "Supabase passwordless auth and Edge Functions handling business rules and proposal workflows." },
+                { step: "03", title: "PostgreSQL", detail: "Relational schema unifying clients, financial scopes, and deal history." }
+            ],
             status: [
                 "Secure passwordless authentication",
                 "Interactive Kanban for centralized Lead management",
@@ -52,6 +72,31 @@ export const projects = [
         ],
         pt: {
             description: "Plataforma SaaS validada em produção para uma healthtech, estruturada do zero para transformar dados operacionais dispersos em inteligência de decisão C-Level. Da modelagem relacional e pipelines ETL ao consumo em cockpits executivos de receita, retenção e jornada do paciente.",
+            impact: [
+                { value: "+7%", label: "Aumento de conversão na jornada" },
+                { value: "ETL Multi-fonte", label: "Extração, limpeza e modelagem" },
+                { value: "LGPD & MFA", label: "2FA, RBAC, RLS e auditoria" }
+            ],
+            architecture: [
+                { step: "01", title: "Ingestão & Borda", detail: "Cloudflare Workers (KV) e webhooks capturando eventos de CRM, formulários e mídia com validação inicial." },
+                { step: "02", title: "Middlewares & Node.js", detail: "API modular em Node.js/TypeScript (Express) com idempotência, prevenção de race conditions, RBAC e MFA (TOTP)." },
+                { step: "03", title: "ETL & PostgreSQL", detail: "Limpeza, normalização, deduplicação e modelagem relacional otimizada com índices, RLS e cache analítico." },
+                { step: "04", title: "Cockpit C-Level", detail: "React 19 + TypeScript entregando LTV, Churn, Retenção, funil AARRR, OKRs e observabilidade SSE em tempo real." }
+            ],
+            decisions: [
+                {
+                    title: "Middlewares próprios com idempotência vs. integração direta",
+                    context: "Múltiplas fontes externas disparavam webhooks duplicados e fora de ordem para o mesmo lead.",
+                    decision: "Centralizar ingestão em middlewares Node.js/TypeScript com chaves de idempotência e upserts anti-race-condition.",
+                    tradeoff: "Maior complexidade inicial de pipeline, mas eliminou duplicidade de registros e garantiu confiabilidade nos números da diretoria."
+                },
+                {
+                    title: "Migração planejada para VPS (Railway) + PostgreSQL (DigitalOcean)",
+                    context: "Com o produto validado e consolidado, limitações de timeout e cold start em camadas serverless começaram a aparecer em rotinas pesadas.",
+                    decision: "Estruturar o servidor Node.js/Express para rodar em infraestrutura dedicada com banco PostgreSQL gerenciado.",
+                    tradeoff: "Exige gestão de infraestrutura, mas entrega previsibilidade de latência, controle total de conexões e menor custo em escala."
+                }
+            ],
             status: [
                 "Modelagem relacional e engenharia de dados (ETL): extração, limpeza, normalização e ingestão de múltiplas fontes com prevenção de race conditions e idempotência",
                 "Gestão e criação de middlewares e webhooks seguros em Node.js/TypeScript e Cloudflare Workers para integração contínua entre CRM, sistemas clínicos e externos",
@@ -66,6 +111,31 @@ export const projects = [
         },
         en: {
             description: "Production-validated SaaS platform for a healthtech, built from scratch to turn fragmented operational data into C-Level decision intelligence—spanning relational data modeling, ETL pipelines, and executive cockpits for revenue, retention, and patient journey.",
+            impact: [
+                { value: "+7%", label: "Lead journey conversion lift" },
+                { value: "Multi-source ETL", label: "Extraction, cleansing & modeling" },
+                { value: "Privacy & MFA", label: "2FA, RBAC, RLS & audit trails" }
+            ],
+            architecture: [
+                { step: "01", title: "Edge & Ingestion", detail: "Cloudflare Workers (KV) and webhooks capturing CRM, form, and ad events with initial schema validation." },
+                { step: "02", title: "Middlewares & Node.js", detail: "Modular Node.js/TypeScript (Express) API enforcing idempotency, race-condition locks, RBAC, and MFA (TOTP)." },
+                { step: "03", title: "ETL & PostgreSQL", detail: "Cleansing, normalization, deduplication, and indexed relational modeling with RLS and analytical caching." },
+                { step: "04", title: "C-Level Cockpit", detail: "React 19 + TypeScript surfacing LTV, Churn, Retention, AARRR funnel, OKRs, and real-time SSE observability." }
+            ],
+            decisions: [
+                {
+                    title: "Custom idempotent middlewares vs. direct API wiring",
+                    context: "External sources frequently fired duplicate or out-of-order webhooks for the same lead.",
+                    decision: "Route ingestion through Node.js/TypeScript middlewares with idempotency keys and anti-race-condition upserts.",
+                    tradeoff: "Higher upfront pipeline complexity, but eliminated duplicate records and ensured trustworthy executive metrics."
+                },
+                {
+                    title: "Planned migration to dedicated VPS (Railway) + managed PostgreSQL (DigitalOcean)",
+                    context: "Once the product matured, serverless timeouts and cold starts constrained heavier analytical routines.",
+                    decision: "Architect the Node.js/Express server for dedicated container hosting paired with managed PostgreSQL.",
+                    tradeoff: "Requires infrastructure ownership, in exchange for predictable latency, connection pooling control, and better cost at scale."
+                }
+            ],
             status: [
                 "Relational data modeling & ETL engineering: extraction, cleansing, normalization, and multi-source ingestion with idempotency and race-condition prevention",
                 "Creation and management of middlewares and secure webhooks in Node.js/TypeScript and Cloudflare Workers integrating CRM, clinical, and external systems",
@@ -91,6 +161,19 @@ export const projects = [
         tecnologias: ["Integração LLM", "Engenharia Prompt", "Edge Functions", "API de E-mail", "Agentes Autônomos", "Python", "Node.js"],
         pt: {
             description: "Agente de IA inspirado no J.A.R.V.I.S., orquestrando LLMs de ponta para automação de processos. Integrado nativamente ao ecossistema, ele aguarda comandos e executa rotinas complexas de forma independente para eliminar o trabalho braçal na redação de e-mails e gestão de leads.",
+            impact: [
+                { value: "24/7", label: "Operação autônoma no funil" },
+                { value: "RAG + pgvector", label: "Memória vetorial contextual" },
+                { value: "Function Calling", label: "Ações reais em CRM e e-mail" }
+            ],
+            decisions: [
+                {
+                    title: "Roteamento de modelos (LLM Routing) & Guardrails de Prompt",
+                    context: "Consumo contínuo de LLMs em tarefas operacionais eleva custos rapidamente se tudo usar modelos de fronteira.",
+                    decision: "Separar tarefas por complexidade com prompts blindados e roteamento entre modelos leves/gratuitos e modelos principais.",
+                    tradeoff: "Exige orquestração de fallback, mas reduz drasticamente o custo por execução mantendo precisão nas ações."
+                }
+            ],
             status: [
                 "Execução inteligente de tarefas baseada em comandos (prompting) e leitura em tempo real no Supabase",
                 "Engenharia de Prompt (Prompt Engineering) restrita para blindagem de contexto e tom de voz",
@@ -104,6 +187,19 @@ export const projects = [
         },
         en: {
             description: "J.A.R.V.I.S.-inspired AI Agent orchestrating cutting-edge LLMs for process automation. Natively integrated into the ecosystem, it awaits commands and executes complex routines independently to eliminate manual labor in email drafting and lead management.",
+            impact: [
+                { value: "24/7", label: "Autonomous funnel execution" },
+                { value: "RAG + pgvector", label: "Contextual vector memory" },
+                { value: "Function Calling", label: "Real CRM & email actions" }
+            ],
+            decisions: [
+                {
+                    title: "Model Routing (AI FinOps) & Strict Prompt Guardrails",
+                    context: "Continuous LLM usage across operational tasks scales costs quickly if every call hits frontier models.",
+                    decision: "Split tasks by complexity with shielded prompts and routing across lightweight/free-tier and flagship models.",
+                    tradeoff: "Requires fallback orchestration, while drastically cutting per-run inference cost without sacrificing action accuracy."
+                }
+            ],
             status: [
                 "Intelligent task execution based on commands (prompting) and real-time reading in Supabase",
                 "Strict Prompt Engineering for context shielding and brand voice adoption",

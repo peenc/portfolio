@@ -13,6 +13,8 @@ import CTAFlutuante from "./CTAFlutuante.jsx";
 import AboutOverlay from "./AboutOverlay.jsx";
 import { ThemeLangProvider } from "../context/ThemeLangContext.jsx";
 import FloatingAboutButton from "./FloatingAboutButton.jsx";
+import CommandPalette from "./CommandPalette.jsx";
+import SystemTelemetry from "./SystemTelemetry.jsx";
 
 function AppContent() {
     const location = useLocation();
@@ -49,6 +51,8 @@ function AppContent() {
             
             <FloatingAboutButton />
             <AboutOverlay />
+            <CommandPalette />
+            <SystemTelemetry />
             
             <div className="relative z-50 pointer-events-none">
                 <div className="pointer-events-auto">

@@ -50,8 +50,30 @@ export function ThemeLangProvider({ children }) {
     const [isAboutOpen, setIsAboutOpen] = useState(false);
     const toggleAbout = () => setIsAboutOpen(!isAboutOpen);
 
+    // Command Palette & System Telemetry
+    const [isCommandOpen, setIsCommandOpen] = useState(false);
+    const [isTelemetryOpen, setIsTelemetryOpen] = useState(false);
+    const toggleCommand = () => setIsCommandOpen((prev) => !prev);
+    const toggleTelemetry = () => setIsTelemetryOpen((prev) => !prev);
+
     return (
-        <ThemeLangContext.Provider value={{ darkMode, toggleTheme, lang, toggleLang, t, isAboutOpen, toggleAbout }}>
+        <ThemeLangContext.Provider
+            value={{
+                darkMode,
+                toggleTheme,
+                lang,
+                toggleLang,
+                t,
+                isAboutOpen,
+                toggleAbout,
+                isCommandOpen,
+                setIsCommandOpen,
+                toggleCommand,
+                isTelemetryOpen,
+                setIsTelemetryOpen,
+                toggleTelemetry,
+            }}
+        >
             {children}
         </ThemeLangContext.Provider>
     );
